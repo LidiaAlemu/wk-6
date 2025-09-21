@@ -18,3 +18,15 @@ FROM
     products p
 LEFT JOIN 
     productlines pl ON p.productLine = pl.productLine;
+
+-- Question 3: Retrieve the first 10 orders with customer details using RIGHT JOIN
+SELECT 
+    o.orderDate, 
+    o.shippedDate, 
+    o.status, 
+    o.customerNumber
+FROM 
+    customers c
+RIGHT JOIN 
+    orders o ON c.customerNumber = o.customerNumber
+LIMIT 10;
